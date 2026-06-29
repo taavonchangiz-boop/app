@@ -1,0 +1,21 @@
+<div class="grid gap-5 md:grid-cols-2"><label><span class="mb-2 block text-sm font-bold text-slate-200">عنوان</span><input name="title" value="<?php echo e(old('title',$task?->title)); ?>" class="w-full rounded-2xl border-white/10 bg-slate-950/70 text-white" required></label><label><span class="mb-2 block text-sm font-bold text-slate-200">مسئول</span><select name="assigned_to" class="w-full rounded-2xl border-white/10 bg-slate-950/70 text-white"><option value="">بدون مسئول</option><?php $__currentLoopData = $users; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $user): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><option value="<?php echo e($user->id); ?>" <?php if((string)old('assigned_to',$task?->assigned_to)===(string)$user->id): echo 'selected'; endif; ?>><?php echo e($user->name); ?></option><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></select></label><label><span class="mb-2 block text-sm font-bold text-slate-200">اولویت</span><select name="priority" class="w-full rounded-2xl border-white/10 bg-slate-950/70 text-white"><option value="low" <?php if(old('priority',$task?->priority)==='low'): echo 'selected'; endif; ?>>کم</option><option value="medium" <?php if(old('priority',$task?->priority ?? 'medium')==='medium'): echo 'selected'; endif; ?>>میانه</option><option value="high" <?php if(old('priority',$task?->priority)==='high'): echo 'selected'; endif; ?>>زیاد</option></select></label><label><span class="mb-2 block text-sm font-bold text-slate-200">وضعیت</span><select name="status" class="w-full rounded-2xl border-white/10 bg-slate-950/70 text-white"><option value="open" <?php if(old('status',$task?->status ?? 'open')==='open'): echo 'selected'; endif; ?>>باز</option><option value="done" <?php if(old('status',$task?->status)==='done'): echo 'selected'; endif; ?>>انجام شد</option><option value="cancelled" <?php if(old('status',$task?->status)==='cancelled'): echo 'selected'; endif; ?>>لغو شد</option></select></label><div class="md:col-span-2"><span class="mb-2 block text-sm font-bold text-slate-200">زمان انجام</span><?php if (isset($component)) { $__componentOriginal1b095b47b7236e781ee570114f82c8dc = $component; } ?>
+<?php if (isset($attributes)) { $__attributesOriginal1b095b47b7236e781ee570114f82c8dc = $attributes; } ?>
+<?php $component = Illuminate\View\AnonymousComponent::resolve(['view' => 'components.jalali-date-select','data' => ['name' => 'due_at','value' => $task?->due_at]] + (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag ? $attributes->all() : [])); ?>
+<?php $component->withName('jalali-date-select'); ?>
+<?php if ($component->shouldRender()): ?>
+<?php $__env->startComponent($component->resolveView(), $component->data()); ?>
+<?php if (isset($attributes) && $attributes instanceof Illuminate\View\ComponentAttributeBag): ?>
+<?php $attributes = $attributes->except(\Illuminate\View\AnonymousComponent::ignoredParameterNames()); ?>
+<?php endif; ?>
+<?php $component->withAttributes(['name' => 'due_at','value' => \Illuminate\View\Compilers\BladeCompiler::sanitizeComponentAttribute($task?->due_at)]); ?>
+<?php echo $__env->renderComponent(); ?>
+<?php endif; ?>
+<?php if (isset($__attributesOriginal1b095b47b7236e781ee570114f82c8dc)): ?>
+<?php $attributes = $__attributesOriginal1b095b47b7236e781ee570114f82c8dc; ?>
+<?php unset($__attributesOriginal1b095b47b7236e781ee570114f82c8dc); ?>
+<?php endif; ?>
+<?php if (isset($__componentOriginal1b095b47b7236e781ee570114f82c8dc)): ?>
+<?php $component = $__componentOriginal1b095b47b7236e781ee570114f82c8dc; ?>
+<?php unset($__componentOriginal1b095b47b7236e781ee570114f82c8dc); ?>
+<?php endif; ?></div><label class="md:col-span-2"><span class="mb-2 block text-sm font-bold text-slate-200">توضیح</span><textarea name="description" rows="4" class="w-full rounded-2xl border-white/10 bg-slate-950/70 text-white"><?php echo e(old('description',$task?->description)); ?></textarea></label></div>
+<?php /**PATH /home/ayarproi/moshtariyar/resources/views/work/tasks/form.blade.php ENDPATH**/ ?>
